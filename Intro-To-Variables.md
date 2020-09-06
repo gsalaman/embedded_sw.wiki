@@ -1,7 +1,5 @@
-From Wikipedia:
-```
-Variable (computer science): a symbolic name associated with a value and whose associated value may be changed
-```
+From Wikipedia:  
+"Variable (computer science): a symbolic name associated with a value and whose associated value may be changed"
 
 To use variables in C, we must first declare them, like so:
 ```
