@@ -1,3 +1,4 @@
+
 From Wikipedia:  
 "Variable (computer science): a symbolic name associated with a value and whose associated value may be changed"
 
@@ -13,3 +14,5 @@ This declaration can optionally have an initialization, like so:
 ```
 int points = 100;
 ```
+# Operators
+Now that we have our variable, what can we do with it?  The first thing is "assignment", using the equals sign.  
