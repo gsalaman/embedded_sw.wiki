@@ -59,3 +59,16 @@ To get that remainder, c has a "modulus" operator:  `%`
 int mod_example = 3%2;
 ```
 This returns the remainder...1 in this case.
+
+## increment and decrement
+A very common operation is to add one or subtract one from a given variable.  You can do so like this:
+```
+  my_number = my_number + 1;
+  your_number = your_number - 1;
+```
+C gives a short-hand for doing this...the `++` and `--` operators.  Those look like this:
+```
+  my_number++;
+  your_number--;
+```
+Advanced note:  the `++` and `--` can go either before or after the variable name (which has a slightly different order-of-operations effect), but for now, let's always put 'em after the variable.
