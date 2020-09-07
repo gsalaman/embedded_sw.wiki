@@ -68,3 +68,19 @@ Each hex digit represents 4 bits of info.  Said another way, each hex digit repr
 | d | 1101 | 13 |
 | e | 1110 | 14 |
 | f | 1111 | 15 |
+
+So now here's the shorthand...you can use this table to convert each hex digit to 4 binary bits.  For example, our previous number `0x3c` can be converted to:
+```
+3 -> 0011
+c -> 1100
+
+So 3c -> 00111100
+```
+You can go the other way too:
+```
+0b11111001 
+1111 -> f
+1001 -> 9
+
+so 0b11111001 -> 0xf9
+```
