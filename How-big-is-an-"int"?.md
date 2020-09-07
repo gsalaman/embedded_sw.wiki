@@ -45,3 +45,26 @@ So lets say we're working with `uint8_t`.  What do you think will happen with th
   uint8_t my_number = 255;
 
   my_number++;
+  Serial.println(my_number);
+```
+Spoiler alert:  it will print 0.  That's because the bits "roll over"...and can often introduce unexpected results in your program.  Bottom line:  when you are defining a variable, think about those roll-over cases.
+
+You also get roll-over in the other direction:
+```
+  uint8_t my_number = 0;
+  
+  my_number--;
+  Serial.println(my_number);
+```
+For this case, my_number becomes 255...it rolls-over to the top of the range.  
+
+Signed numbers also roll-over:
+```
+  int8_t number1 = 127;
+  int8_t number2 = -128;
+
+  number1++;
+  number2--;
+  Serial.println(number1);   // prints -128
+  Serial.println(number2);  // prints 127 
+```
