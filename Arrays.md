@@ -1,4 +1,4 @@
-# Arrays
+## Array Basics
 An array lets you use multiple variables with an easy reference.  Here's an example:
 ```
 int my_array[5];
@@ -36,3 +36,36 @@ void setup( )
   }
 }
 ```
+## Declaration
+You can specify initial values for your array when you declare it...using the curly braces.  Here's one example
+```
+int my_array[] = {10, 11, 12, 13, 14};
+```
+When doing the declaration this way, you don't have to specify how big the array is...but you can.  Here's another example:
+```
+#define MY_ARRAY_SIZE 5
+
+int my_array[MY_ARRAY_SIZE] = {10, 11, 12};
+```
+Note that I've only defined the first three elements...the compiler will by default set the rest to zero.
+## Arrays as function parameters
+You can pass arrays to functions...there are two notation styles for this, but we'll focus on one to start with.  Here's a useful example:
+```
+void print_array(int input_array[], int count)
+{
+  int i;
+ 
+  Serial.print("Printing array of size");
+  Serial.println(count);
+
+  for (i = 0; i < count; i++)
+  {
+    Serial.println(input_array[i]);
+  }
+ 
+  Serial.println("====  DONE ====");
+}
+```
+Notice that when passing an array, the compiler doesn't intrinsically know it's size...so we have to provide that as a parameter.  (I'm not going to tell you why until we do pointers)
+
+  
