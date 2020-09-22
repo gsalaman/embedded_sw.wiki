@@ -171,4 +171,16 @@ void setup()
 }
 ```
 
+Hint:  You'll need to multiply the first digit by 100, second by 10, and then add all three together to get the answer...
+
 ## Other special characters 
+We talked about NULL; there are other special characters in the ascii table.  One common one is the "newline" character:  
+`'\n'`
+
+Note that to represent this character, we start with a backslash...this means "escape to a different code".  If we look at that ascii table, we see newline at decimal 10.  
+
+You can use this `\n` in both character and string notation.  Try it like this:
+```
+Serial.print("Newline test\nLine2\nLine3\n");
+```
+Notice something cool?   Serial.println is identical to Serial.print, but it appends a newline character to the end for us.
