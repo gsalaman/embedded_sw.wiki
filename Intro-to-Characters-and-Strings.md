@@ -89,6 +89,15 @@ Serial.println(my_string);
 ```
 Under the hood of Serial.print, it's walking through the array we passed in (my_string above), and going until it sees this null character.  
 
+The cool thing about using NULL as the end of our string is how we use it in conditionals...since c declares anything 0 as false and anything non-zero as true, we can do things like this:
+```
+while (current_char != NULL)
+{
+   // do stuff
+   ...
+}
+```
+
 If you are feeling confused, skip over this next bit to the "Digits and Numbers" section, but here's a different way of doing that loop above:
 ```
 int i;
@@ -105,5 +114,61 @@ Serial.println(my_string);
 The middle line is the tricky bit.  We're taking advantage of the fact that the ascii table lays out letters sequentially...for example, 'A' is 65, 'B' is 66, etc.  Then, because we don't want to remember that 65 is 'A', we can refer to that character as just 'A'...and add our `i` value to it to make it walk up from `A` to `Z`.
 
 ## Digits vs Numbers
+Let's talk about the digits `0` through `9`.  One common confusion is that the digit `0` in the ascii table has value 48...and you may ask yourself, "Wait, why not make the digit zero have value 0 and the digit one have value 1 and so on???"  The reason is because we want to use that NULL indicator to help us with loops...so we need NULL to be zero.
+
+(This is where I usually say "If you don't like it, go write your own programming language")
+
+Note that Serial.print helps us here...if it sees a type that's an integer, it does the conversion for us...like in the following:
+```
+int my_number = 42;
+
+Serial.print("My number is ");
+Serial.println(my_number);
+```
+The first print takes a string...so Serial.print deals with those as an array of characters.
+The second print takes an integer...under the hood, Serial.print converts that number to a two digit string:  "42".  
+
+There are going to be cases where we need to do this ourselves, so let's look at how that happens...first with a single digit.
+```
+char my_digit = '5';
+int  my_number;
+
+my_number = my_digit - '0';
+```
+So what's happening here?  Let's go line by line:
+* First, we set my_digit to the character '5'.  Looking at the ascii table, we know that byte has the value of 53 (decimal).
+* We'll be subtracting the digit '0'...which, looking back at the ascii table, has the value of 48 (decimal).
+* my_number therefore gets 53 minus 48, which is.......yup, 5.
+
+We're taking advantage of the fact that the ascii table lays out it's digits in sequential order...0 is 48, 1 is 49, etc.
+
+We can go the other way as well:
+```
+int my_number = 1;
+char my_digit;
+
+my_digit = my_number + '0';
+```
+
+Homework assignment:  Using some sort of looping construct, make a function that takes a three digit string (number), and returns the appropriate integer value.   Here's the prototype:
+```
+int convert_3digit_to_int( char my_number[] )
+{
+  // your code goes here
+}
+```
+
+I'm going to call it inside of setup with something like this:
+```
+void setup()
+{
+  char test_string = "314";
+  int  answer;
+
+  answer = convert_3digit_to_int(test_string);
+
+  Serial.println(answer);
+}
+```
 
 ## Other special characters 
