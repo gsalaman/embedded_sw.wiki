@@ -39,7 +39,55 @@ To cast, you put the desired type in front of the variable or value you want to 
 At this point, you are probably asking yourself "Okay, what about going the other way?  What if I want to convert the number 7 to the character '7'?  Hold on to that question...we'll get to it below, but we've got a couple steps we need to hit first.
 
 ## Arrays of characters (aka "c-strings")
+Doing one character is nifty, but we need more than one if we want to really communicate.  This is where c-strings come in.
+
+One quick aside:  There are many ways that various languages and libraries inside those languages represent strings.  Because this varies greatly, I'm going to focus only on what I call "c-strings"...the basic C definition of what a string is.  Those aforementioned libraries give lots of useful helper functions for "strings in general", but because they aren't ubiquitous, we'll focus only on building the basics here...when I call something a "string", I mean a "c-string".
+
+A c-string is an array of characters.  We can define one like so:
+```
+char my_string[]="Hello world";
+
+Serial.println(my_string);
+```
+Note that our definition is an array (the square brackets), and we're letting the compiler figure out how much space to use for our array of characters (no number inside the square brackets).  
+
+Also note that we're using double-quotes here to show that it's an array of characters, rather than the single quote for a single character.  Think:  single quote, single character.  
+
+Because it's an array, we can tweak it just like we would a normal array:
+```
+char my_string[]="Hello world";
+
+Serial.println(my_string);
+my_string[0]='J';
+Serial.println(my_string);
+```
+
+One final note:  you've used strings before this...consider:
+```
+Serial.print("my number is ");
+```
+You are passing an array of characters to Serial.print.  Nifty, huh?
+
 ## NULL
+So how do you know when your string is done?  C defines a special character than means "nothing"...it's the NULL character, and we give it the value of 0. (meaning when we look at the byte representing the character, it's all zeros or `00000000`)  C helps us out by automatically putting a null after the end of any string we define with double-quotes, but if we're making a string by hand, we have to do it ourselves.  Here's an example:
+```
+char my_char='A';
+int i;
+char my_string[27];
+
+// This loop populates our string with capital-A to capital-Z
+for (i = 0; i<26; i++)
+{
+  my_string[i] = my_char;
+  my_char++;
+}
+
+// null terminate the string...i should now be 26.
+my_string[i] = NULL;
+
+Serial.println(my_string);
+```
+Under the hood of Serial.print, it's walking through the array we passed in (my_string above), and going until it sees this null character.  
 
 ## Digits vs Numbers
 
