@@ -89,6 +89,21 @@ Serial.println(my_string);
 ```
 Under the hood of Serial.print, it's walking through the array we passed in (my_string above), and going until it sees this null character.  
 
+If you are feeling confused, skip over this next bit to the "Digits and Numbers" section, but here's a different way of doing that loop above:
+```
+int i;
+char my_string[27];
+
+for (i = 0; i < 26; i++)
+{
+  my_string[i] = (char) i + 'A';
+}
+my_string[i] = NULL;
+
+Serial.println(my_string);
+```
+The middle line is the tricky bit.  We're taking advantage of the fact that the ascii table lays out letters sequentially...for example, 'A' is 65, 'B' is 66, etc.  Then, because we don't want to remember that 65 is 'A', we can refer to that character as just 'A'...and add our `i` value to it to make it walk up from `A` to `Z`.
+
 ## Digits vs Numbers
 
 ## Other special characters 
