@@ -8,6 +8,5 @@ Welcome to the embedded_sw wiki!
 * How big is an int?
 * Intro to arrays
 * Characters, Strings, and Ascii
-*Serial.read
-
-Functions
+* Serial.read
+* Functions
