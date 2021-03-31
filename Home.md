@@ -1,5 +1,6 @@
 Welcome to the embedded_sw wiki!
 * Getting started with Arduino (blink)
+* First Functions:  setup() and loop()
 * Getting started with the Serial monitor
 * New pins, and the intro to the preprocessor
 * Intro to variables and operators
