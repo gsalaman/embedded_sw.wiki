@@ -17,6 +17,6 @@ There are several good online resources for describing how to install the Arduin
 
 ## First Program:  Blink
 This section needs to get flushed out with better text and pictures...
-Set up tools...uno, serial port
-Load blink example
-Run and download
+* Set up tools...uno, serial port
+* Load blink example
+* Run and download
