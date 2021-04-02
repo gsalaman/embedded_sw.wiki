@@ -56,3 +56,6 @@ For starters, lets make the light blink faster.  Change the 1000s in the delays 
 ## Sketches vs c files
 Arduino saves it's sketches as "ino" files.  These are really just C/C++ source files....but the arduino build process will incorporate them into building the rest of it's C/C++ framework.
 
+## Next steps
+Tweak around how the light is blinking.  Try to make two fast blinks followed by a pause.  Come up with other scenarios and try them out.
+
