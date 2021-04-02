@@ -14,3 +14,9 @@ So how do we do all this?  The Arduino environment is an "IDE"...which stands fo
 
 ## Installing the IDE
 There are several good online resources for describing how to install the Arduino IDE.  I've found that usually the default install packages work.  You  can find them for windows and Mac [here](https://www.arduino.cc/en/software).
+
+## First Program:  Blink
+This section needs to get flushed out with better text and pictures...
+Set up tools...uno, serial port
+Load blink example
+Run and download
