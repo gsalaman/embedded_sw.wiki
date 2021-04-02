@@ -59,3 +59,6 @@ Arduino saves it's sketches as "ino" files.  These are really just C/C++ source 
 ## Next steps
 Tweak around how the light is blinking.  Try to make two fast blinks followed by a pause.  Come up with other scenarios and try them out.
 
+## Sidebar discussion:  Coding style
+
+
