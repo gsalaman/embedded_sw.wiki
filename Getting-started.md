@@ -20,3 +20,39 @@ This section needs to get flushed out with better text and pictures...
 * Set up tools...uno, serial port
 * Load blink example
 * Run and download
+
+## A closer Look
+Let's look a little closer at what's going on
+The first thing blink does is define a variable:
+```
+int led = 13;
+```
+This tells our program that we want to make an "integer" called "led", and it's value starts at 13.
+
+Then, we have two functions:  setup() and loop().  The arduino framework is doing some heavy lifting for us behind the scenes.  When we run our program, it sets up lots of stuff first, then it will call our setup function for things that we need to initialize, then it repetitively calls loop.
+
+You'll see that setup() has this line of code:
+```
+  // initialize the digital pin as an output.
+  pinMode(led, OUTPUT); 
+```
+pinMode() is a built in Arduino function that tells our board how to treat various pins.  In this case, we're taking the pin referenced by the led variable (which is 13), and sets it to OUTPUT...meaning we want to write to it.
+
+Then, in the loop function, we've got these lines of code:
+```
+// the loop routine runs over and over again forever:
+void loop() {
+  digitalWrite(led, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(1000);               // wait for a second
+  digitalWrite(led, LOW);    // turn the LED off by making the voltage LOW
+  delay(1000);               // wait for a second
+}
+```
+We've got another function in here: `digitalWrite()`.  This function takes two parameters: the pin we want to write, and the value we want to write to it.  Digital pins can only be "HIGH" or "LOW", where HIGH corresponds to 5v and LOW corresponds to 0v or Ground.  We also have the built in `delay()` function which causes the program to pause.  There are pitfalls with inline waits...we'll talk about that later, but for now, we'll deal with them.  
+
+## First tweak
+For starters, lets make the light blink faster.  Change the 1000s in the delays to 500s, redownload and run. Note we'll need to pick a location on your computer to save this new "sketch".  Which leads me to some more terminology:
+
+## Sketches vs c files
+Arduino saves it's sketches as "ino" files.  These are really just C/C++ source files....but the arduino build process will incorporate them into building the rest of it's C/C++ framework.
+
